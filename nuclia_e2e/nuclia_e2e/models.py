@@ -86,7 +86,6 @@ ALL_LLMS: dict[str, ModelInfo] = {
     # "azure-deepseek-r1",                   EXCLUDED as it is too slow
     # "azure-mistral-large-2": ModelInfo(),  DISCONTINUED
     # "gcp-claude-3-5-sonnet-v2": ModelInfo(), DISCONTINUED
-    "gcp-claude-4-5-sonnet": ModelInfo(),
     "gcp-claude-4-5-haiku": ModelInfo(),
     "gcp-claude-4-6-opus": ModelInfo(),
     "gcp-claude-4-6-sonnet": ModelInfo(),
