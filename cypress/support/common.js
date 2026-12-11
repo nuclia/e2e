@@ -37,7 +37,7 @@ export const ACCOUNT_STAGE = {
 
 export const ACCOUNT_PROD = {
   id: '5cec111b-ea23-4b0c-a82a-d1a666dd1fd2',
-  slug: 'nuclia-testing',
+  slug: 'prgs-adp-nuclia-testing-e2e',
   domain: 'progress.cloud',
   hasMultipleZones: true,
   availableZones: [
@@ -216,7 +216,7 @@ export const COWORK_STAGE_ACCOUNT = {
 
 export const COWORK_PROD_ACCOUNT = {
   id: '6cf4bd83-cc45-4b3c-86b8-fb21b2132917',
-  slug: 'e2e-cowork',
+  slug: 'prgs-adp-nuclia-e2e-cowork',
   domain: 'progress.cloud',
   coworkDomain: 'rag.progress.cloud',
   availableZones: [
