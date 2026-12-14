@@ -7,7 +7,7 @@ requires-python = ">=3.11"
 dependencies = [
     "nuclia>=4.14.2",
     "nuclia-models>=0.66.0",
-    "nucliadb-sdk>=7.1.0.post7089",
+    "nucliadb-sdk>=7.2.1.post7609",
     "nucliadb-protos",
     "pytest-timeout",
     "pytest==9.1.1",
