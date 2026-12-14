@@ -65,8 +65,6 @@ ALL_LLMS: dict[str, ModelInfo] = {
     # "chatgpt-o1-preview",                  DISCONTINUED
     # "chatgpt-o1-mini",                     DISCONTINUED
     "chatgpt-4.1": ModelInfo(),
-    "chatgpt-5": ModelInfo(),
-    "chatgpt-5-mini": ModelInfo(),
     # "chatgpt-5-nano": ModelInfo(),         EXCLUDED as it is too inconsistent
     "chatgpt-5.5": ModelInfo(),
     "chatgpt-5.4-mini": ModelInfo(zones_re=".*(stage|aws-us).*"),
