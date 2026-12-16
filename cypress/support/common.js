@@ -181,6 +181,7 @@ export function visitAdminSection(path) {
   cy.visit(`${getAdminOrigin()}/at/${ACCOUNT.slug}/${path}`, {
     onBeforeLoad(win) {
       win.localStorage.setItem('JWT_KEY', Cypress.env('BEARER_TOKEN'));
+      win.localStorage.setItem('PDP_SENTRY_TRACKING', 'false');
     },
   });
 }
