@@ -25,7 +25,7 @@ Cypress.Commands.add('loginToEmptyKb', (zone) => login(zone.emptyKb.name));
 
 function loginToCoworkKb(zone, kb) {
   const { COWORK_ACCOUNT } = require('./common');
-  cy.visit(`https://${COWORK_ACCOUNT.coworkDomain}/at/${COWORK_ACCOUNT.slug}/${zone.slug}/${kb.slug}/simple`, {
+  cy.visit(`/at/${COWORK_ACCOUNT.slug}/${zone.slug}/${kb.slug}/simple`, {
     onBeforeLoad(win) {
       win.localStorage.setItem('JWT_KEY', Cypress.env('COWORK_BEARER_TOKEN'));
       win.localStorage.setItem('NUCLIA_GETTING_STARTED_DONE', 'true');

@@ -25,7 +25,7 @@ jobs:
         with:
           spec: cypress/e2e/extended/**/*.cy.js
         env:
-          CYPRESS_BASE_URL: https://stashify.cloud
+          CYPRESS_BASE_URL: https://platform.stashify.cloud/rag
           CYPRESS_BEARER_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
           CYPRESS_COWORK_BEARER_TOKEN: ${{ secrets.COWORK_PERSONAL_ACCESS_TOKEN }}
           CYPRESS_NUA_KEY: ${{ secrets.NUA_KEY }}

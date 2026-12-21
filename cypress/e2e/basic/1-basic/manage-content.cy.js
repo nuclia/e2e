@@ -1,6 +1,6 @@
 /// <reference types="cypress" />
 
-import { ACCOUNT, getAuthHeader, goTo } from '../../../support/common';
+import { ACCOUNT, appPath, getAuthHeader, goTo } from '../../../support/common';
 
 function checkResourceWasAdded(endpoint, resourceTitle) {
   cy.request({
@@ -96,7 +96,7 @@ describe('Manage content', () => {
         cy.get('.pa-toast-wrapper').should('contain', 'Upload successful');
         cy.location('pathname').should(
           'equal',
-          `/at/${ACCOUNT.slug}/${zone.emptyKb.zone}/${zone.emptyKb.slug}/data/resources/all`,
+          appPath(`/at/${ACCOUNT.slug}/${zone.emptyKb.zone}/${zone.emptyKb.slug}/data/resources/all`),
         );
 
         cy.task('log', 'Upload link');
@@ -108,7 +108,7 @@ describe('Manage content', () => {
         cy.get('.pa-toast-wrapper').should('contain', 'Upload successful');
         cy.location('pathname').should(
           'equal',
-          `/at/${ACCOUNT.slug}/${zone.emptyKb.zone}/${zone.emptyKb.slug}/data/resources/all`,
+          appPath(`/at/${ACCOUNT.slug}/${zone.emptyKb.zone}/${zone.emptyKb.slug}/data/resources/all`),
         );
         cy.get('app-create-link', {timeout: 5000}).should('not.exist');
 

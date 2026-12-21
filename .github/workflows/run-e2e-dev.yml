@@ -45,7 +45,7 @@ jobs:
         with:
           spec: cypress/e2e/basic/**/*.cy.js
         env:
-          CYPRESS_BASE_URL: https://gcp-global-dev-1.nuclia.io
+          CYPRESS_BASE_URL: https://platform.gcp-global-dev-1.nuclia.io/rag
           CYPRESS_BEARER_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN_DEV }}
           CYPRESS_NUA_KEY: ${{ secrets.NUA_KEY_DEV }}
           CYPRESS_USER_NAME: ${{ secrets.USER_NAME_DEV }}

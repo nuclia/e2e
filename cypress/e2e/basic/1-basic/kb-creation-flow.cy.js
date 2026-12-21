@@ -1,6 +1,6 @@
 /// <reference types="cypress" />
 
-import { ACCOUNT, visitAdminSection, onlyPermanentKb } from '../../../support/common';
+import { ACCOUNT, appPath, visitAdminSection, onlyPermanentKb } from '../../../support/common';
 
 describe('KB creation flow', () => {
   ACCOUNT.availableZones.forEach((zone) => {
@@ -26,7 +26,7 @@ describe('KB creation flow', () => {
 
       // click navigates back to the dashboard app (= baseUrl), so Cypress follows it natively
       cy.get(`[data-cy="${newKbName}-link"]`).click();
-      cy.location('pathname', { timeout: 20000 }).should('equal', `/at/${ACCOUNT.slug}/${zone.slug}/${newKbName}`);
+      cy.location('pathname', { timeout: 20000 }).should('equal', appPath(`/at/${ACCOUNT.slug}/${zone.slug}/${newKbName}`));
       cy.get('app-kb-switch').should('contain', newKbName);
 
       // Deletion test

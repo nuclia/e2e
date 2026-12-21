@@ -186,10 +186,17 @@ export const goTo = (navbarItemSelector, popup = false) => {
   }
 };
 
-// `admin` app lives on its own subdomain — visit it directly with JWT injected,
-// since Cypress can't follow the in-app menu click across origins.
+// Path prefix of the app under test, taken from the base URL
+// (e.g. `/rag` for https://platform.<env>/rag, empty when the app lives at the root).
+export function appPath(path = '') {
+  const prefix = new URL(Cypress.config('baseUrl')).pathname.replace(/\/$/, '');
+  return `${prefix}${path}`;
+}
+
+// `admin` app lives under `/admin` on the platform host, not under the rag base URL —
+// visit it directly with JWT injected instead of clicking through the in-app menu.
 export function getAdminOrigin() {
-  return `https://admin.${ACCOUNT.domain}`;
+  return `https://platform.${ACCOUNT.domain}/admin`;
 }
 
 export function visitAdminSection(path) {
