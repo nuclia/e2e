@@ -133,6 +133,21 @@ export function getAuthHeader(synchronous = true) {
   return headers;
 }
 
+// All the zones the account can use, with the titles displayed in the dashboard.
+// It can be more than `ACCOUNT.availableZones`, which only contains the zones we test.
+export function getAccountZones() {
+  return cy
+    .request({
+      method: 'GET',
+      url: `https://accounts.${ACCOUNT.domain}/api/v1/account/${ACCOUNT.slug}/zones`,
+      headers: getAuthHeader(),
+    })
+    .then((response) => {
+      expect(response.status).to.eq(200);
+      return response.body;
+    });
+}
+
 export function onlyPermanentKb(mode) {
   const authHeader = { Authorization: `Bearer ${Cypress.env('BEARER_TOKEN')}` };
   ACCOUNT.availableZones.forEach((zone) => {
