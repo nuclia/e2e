@@ -1,6 +1,6 @@
 /// <reference types="cypress" />
 
-import { ACCOUNT, user } from '../../../support/common';
+import { ACCOUNT, appPath, user } from '../../../support/common';
 
 describe('User Login', () => {
   it('should redirect unauthenticated user to login page', function () {
@@ -13,7 +13,7 @@ describe('User Login', () => {
     cy.get(`[type="email"] input`).type(user.email, { log: false });
     cy.get(`[data-cy="password"] input[type="password"]`).type(user.password, { log: false });
     cy.get(`button[type='submit']`).click();
-    cy.location('pathname').should('equal', `/select/${ACCOUNT.slug}`);
+    cy.location('pathname').should('equal', appPath(`/select/${ACCOUNT.slug}`));
   });
 
   it('should allow a visitor to login and logout', () => {
@@ -22,7 +22,7 @@ describe('User Login', () => {
     cy.get(`[type="email"] input`).type(user.email, { log: false });
     cy.get(`[data-cy="password"] input[type="password"]`).type(`${user.password}{enter}`, { log: false });
     cy.get('.select-kb-list a').contains(permanentKb.name).click();
-    cy.location('pathname').should('equal', `/at/${ACCOUNT.slug}/${permanentKb.zone}/${permanentKb.slug}`);
+    cy.location('pathname').should('equal', appPath(`/at/${ACCOUNT.slug}/${permanentKb.zone}/${permanentKb.slug}`));
     cy.get(`.knowledge-box-home`).should('exist');
 
     // logout
