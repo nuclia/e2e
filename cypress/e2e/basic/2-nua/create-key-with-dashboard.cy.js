@@ -23,17 +23,19 @@ describe('Create NUA key with the dashboard', () => {
   let accountZones;
 
   beforeEach(() => {
-    // Clean up all the zones, not only the tested ones, so a key created in the wrong zone doesn't stay there
-    getAccountZones().then((zones) => {
-      accountZones = zones;
-      zones.forEach((zone) => deleteLeftoverKeys(zone));
-    });
+    getAccountZones().then((zones) => (accountZones = zones));
+    ACCOUNT.availableZones.forEach((zone) => deleteLeftoverKeys(zone));
   });
 
   ACCOUNT.availableZones.forEach((zone) => {
     describe(`on ${zone.slug}`, () => {
       it('creates and deletes key', () => {
         const keyName = `${KEY_PREFIX}${Date.now()}`;
+
+        // Leftover keys are only cleaned up in the tested zones, so never let a key be created in another one
+        cy.intercept('POST', '**/nua_clients', (req) => {
+          expect(req.url).to.contain(`//${zone.slug}.`);
+        });
 
         cy.login(zone);
         visitAdminSection('configuration/nua');
