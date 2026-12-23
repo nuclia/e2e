@@ -13,9 +13,9 @@ yarn cypress install
 
 Ask a supervisor to give you `cypress.env.json` file and place it on the root folder of your workspace.
 
-- run all the tests from the terminal: `CYPRESS_BASE_URL=https://stashify.cloud yarn cypress run`
-- run a specific spec file: `CYPRESS_BASE_URL=https://stashify.cloud yarn cypress run --spec "cypress/e2e/basic/3-widget/find.cy.js"`
-- or open cypress dashboard to run them one by one and debug: `CYPRESS_BASE_URL=https://stashify.cloud yarn cypress open`
+- run all the tests from the terminal: `CYPRESS_BASE_URL=https://platform.stashify.cloud/rag yarn cypress run`
+- run a specific spec file: `CYPRESS_BASE_URL=https://platform.stashify.cloud/rag yarn cypress run --spec "cypress/e2e/basic/3-widget/find.cy.js"`
+- or open cypress dashboard to run them one by one and debug: `CYPRESS_BASE_URL=https://platform.stashify.cloud/rag yarn cypress open`
 
 To run the tests in your local environment:
 
